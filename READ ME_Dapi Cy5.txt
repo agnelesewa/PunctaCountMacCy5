@@ -1,0 +1,38 @@
+Hello, 
+
+This folder contains all the files needed to take an Image with two channels (DAPI and Cy5) and do the following:
+	1. Process the .CZI file into .Tiff Images.
+	2. Identify Puncta.
+	3. Quantify puncta count, intensity, and size. 
+
+
+To get started:
+1. You will need to know the channel for DAPI and Cy5. In the example files, DAPI is c=1 and Cy5 is c=0. 
+
+2. Download CellProfiler. Download ImageJ. Enable/download the Developer function in your Excel. 
+
+
+To start Analysis: 
+
+1. Make sure all your files are named. Well(LetterNumber)-Replica. Example "A4-2".
+
+2. Prep your Images. Copy the "Dapi(63000) and Cy5(20000) Macros.ijm" into the folder with your raw images. Open the "Dapi(63000) and Cy5(20000) Macros.ijm" in ImageJ by dragging the file to the console. Make sure the channels for DAPI and Cy5 correspond to their labels in your image. Adjust the threshold numbers to your liking. Click run. This will create a "processed" folder with the processed files. 
+
+3. Prep for CellProfiler. Copy the "Prep for Cell Pofiler_Cy5_Dapi.ijm" into the folder with your raw images. Open the "Prep for Cell Pofiler_Cy5_Dapi.ijm" in ImageJ by dragging the file to the console. Make sure the channels for DAPI and Cy5 reflect what they are in your image. Click run. This will create a "Cell Profiler Prep" folder with the processed files, ready to use in Cell Profiler. 
+
+4. Open CellProfiler. Read through the modules; instructions are in the top-right. Read through them. After setting up the corresponding channels, the following steps are needed to complete the analysis. 
+
+	1. Open the Cell Profiler Prep folder, drag the files of interest into the "Images" module.
+	2. In CellProfiler, open the "Metadata" module and click "Extract metadata". This should open the folder containing the input files. 
+	3. Copy the Path of that folder. In CellProfiler, click the Output Setting. Paste the copied path into the default input folder. All files from the analysis will be saved in this folder. 
+	4. Click "Analyze Images" in the bottom left corner and follow the steps for analysis.  
+
+	5. When the analysis is done, there will be two Excel files and the image record of the puncta and cells. 
+
+5. Open the "MyExptCell_Nuclei.csv" file in Excel. Go to the "Developer" tab in the top menu. Click the "Visual Basic" button on the top left. This will open a new window. into this window drag the "Process MyExptCell_Nuclei.bas" file into the VBAProject(MyExptCell_Nuclei.csv) tab on the left. Click on the newly loaded module. Read the instructions in green. To run the call, click on the beginning of the "Sub" line and click the green play. This module has 2 "Calls". Wait for each call to be done before running the next. Make sure to select an empty cell in the Excel before running a call. At the end, you will have the puncta count and the number of cells with no puncta. Save your file appropriately. 
+
+6.  Open the "MyExptCy5_puncta.csv" file in Excel. Go to the "Developer" tab in the top menu. Click the "Visual Basic" button on the top left. This will open a new window. into this window drag the "Process MyExptCy5_puncta.bas" file into the VBAProject(MyExptCy5_puncta.csv) tab on the left. Click on the newly loaded module. Read the instructions in green. To run the call, click on the beginning of the "Sub" line and click the green play. This module has 4 "Calls". Wait for each call to be done before running the next. Make sure to select the cell in Excel before running a call. At the end, you will have the puncta intensity and size. Save your file appropriately. 
+
+
+For more details, please refer to the video. For questions, please contact the author. 
+
